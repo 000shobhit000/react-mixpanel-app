@@ -1,4 +1,5 @@
 import { createContext, useState, useContext } from "react";
+import mixpanel from "mixpanel-browser";
 
 const CartContext = createContext();
 
@@ -7,6 +8,10 @@ export const CartProvider = ({ children }) => {
 
   const addToCart = (product) => {
     setCart([...cart, product]);
+    mixpanel.track("Button Tapped", {
+      button_name: "Add to Cart",
+      screen_name: "Product Detail Screen",
+    });
   };
 
   const removeFromCart = (id) => {

@@ -4,6 +4,12 @@ import App from "./App.jsx";
 import "./index.css";
 import { BrowserRouter } from "react-router-dom";
 import { CartProvider } from "./context/CartContext.jsx";
+import mixpanel from "mixpanel-browser";
+
+mixpanel.init("7fd4188b84922d92681ba0bcd45c4fc1", {
+  debug: true,
+  autocapture: true,
+});
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
